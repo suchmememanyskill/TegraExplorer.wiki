@@ -1,0 +1,66 @@
+You can make custom scripts in TegraExplorer to automate certain things
+The extention of them are .tegrascript, and they are normal text files.
+
+## Syntax
+- \<COMMAND\> executes a command
+- "ARG" is an argument to a command
+- {} is for "if statements" (will be explained later)
+- $FLAG$ is for "if statements" (will be explained later). There's $TRUE$ and $FALSE$. $ERROR$ is an alias for $TRUE$ and $NOERROR$ is an alias for $FALSE$
+
+## Commands
+
+| Command | Function |
+|:-------:|:--------:|
+| \<COPY\> "arg1" "arg2" |  Copy a file from arg1 to arg2 |
+| \<COPY-R\> "arg1" "arg2" | Copy a folder from arg1 to the parent folder arg2 (so for example, arg1 is sd:/foo, arg2 is sd:/bar, you'll end up with sd:/bar/foo)
+| \<MKDIR\> "arg1" | Make a dir at location arg1 |
+| \<CON_MMC\> "arg1" | Connect a type of mmc. "SYSMMC" for sysmmc, "EMUMMC" for emummc |
+| \<MNT_MMC\> "arg1" | Mount a partition on the currently mounted mmc. Currently locked to biskey 2/3 (so "SYSTEM" and "USER" only) |
+| \<PRINT\> "arg1" | Prints a message on-screen. Leave arg blank (so "") for an empty line |
+| \<ERRPRINT\> | Prints the result of the last ran function |
+| \<EXIT\> | Exits the script instantly |
+| \<PAUSE\> | Pauses the script until a button is pressed. returns $TRUE$ if the power button is pressed, and $FALSE$ if the volume buttons are pressed |
+
+## Flow control
+
+There's a sort of implementation of an else-if statement. If you run a $FLAG$ it will set an internal flag for what it should do next. if True, it will jump to the next `{` (after it exits the `{}` the flag is set to false again), if False, it will ignore everything between any `{}` it comes across (unless obviously the flag is set to true again). Example:
+
+- Example1:
+```
+<COPY> "sd:/file1" "sd:/file2"
+
+$ERROR$ {
+<PRINT> ""
+<PRINT> "The copy failed!"
+<ERRPRINT>
+}
+<PAUSE>
+```
+- Example2:
+```
+<COPY> "sd:/file1" "sd:/file2"
+
+$ERROR$
+// if this is true, it'll jump to the nearest opening bracket, we can abuse this to get an else statement!
+<PRINT> ""
+<PRINT> "Copy succeeded!"
+// And now we start the if statement
+{
+<PRINT> ""
+<PRINT> "Copy failed!"
+}
+
+<COPY> "sd:/file3" "sd:/file4"
+
+$NOERROR$
+// We can also reverse this for an if else statement!
+<PRINT> ""
+<PRINT> "Copy failed!"
+// and now the if
+{
+<PRINT> ""
+<PRINT> "Copy succeeded!"
+}
+
+<PAUSE>
+```
