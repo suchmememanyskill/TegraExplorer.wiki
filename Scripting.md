@@ -14,6 +14,7 @@ The extention of them are .tegrascript, and they are normal text files.
 |:-------:|:--------:|
 | \<COPY\> "arg1" "arg2" |  Copy a file from arg1 to arg2 |
 | \<COPY-R\> "arg1" "arg2" | Copy a folder from arg1 to the parent folder arg2 (so for example, arg1 is sd:/foo, arg2 is sd:/bar, you'll end up with sd:/bar/foo)
+| \<MOVE\> "arg1" "arg2" | Move a file/folder from arg1 to arg2 |
 | \<DEL\> "arg1" | Deletes a file at location arg1 |
 | \<DEL-R\> "arg1 | Deletes a folder and it's subcontents at location arg1 |
 | \<MKDIR\> "arg1" | Make a dir at location arg1 |
