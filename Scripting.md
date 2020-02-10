@@ -23,7 +23,10 @@ The extention of them are .tegrascript, and they are normal text files.
 | \<PRINT\> "arg1" | Prints a message on-screen. Leave arg blank (so "") for an empty line |
 | \<ERRPRINT\> | Prints the result of the last ran function |
 | \<EXIT\> | Exits the script instantly |
-| \<PAUSE\> | Pauses the script until a button is pressed. returns $TRUE$ if the power button is pressed, and $FALSE$ if the volume buttons are pressed |
+| \<PAUSE\> | Pauses the script until a button is pressed. See flags for how to check for which button got pressed |
+| \<VERSION\> "arg1" | Every script should start with this. This is to avoid parsing errors in older versions of TE. To set to the current version, use `<VERSION> "131"` |
+| \<WAIT\> "arg1" | Wait for x amount of seconds, defined as "10" for example |
+| \<COLOR\> "arg1" | Change the colour for the following text prints. Options are "RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "VIOLET" and "WHITE" |
 
 ## Flags
 Flags are basically checks, written as $FLAG$. See below for how to use them
